@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Address - Account Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0 text-danger">Delete Address</h4>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following address?</p>
+                
+                <div class="card bg-light mb-3">
+                    <div class="card-body">
+                        <strong>{{ object.first_name }} {{ object.last_name }}</strong><br>
+                        {{ object.street_address }}<br>
+                        {% if object.apartment_address %}
+                        {{ object.apartment_address }}<br>
+                        {% endif %}
+                        {{ object.city }}, {{ object.state }} {{ object.zip_code }}<br>
+                        {{ object.country }}
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'accounts:address_list' %}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger">Delete Address</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
