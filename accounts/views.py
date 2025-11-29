@@ -297,6 +297,7 @@ class EmailVerificationView(View):
                 _('Email verification email sent successfully!'),
             )
             return redirect('accounts:home')
+
         return render(request , 'accounts/email_verification.html', {'form': form})
 
 
@@ -377,3 +378,62 @@ class SetDefaultAddressView(View):
 
         messages.success(request, _('Default address updated successfully!'))
         return redirect('accounts:address_list')
+
+
+    # use massages in Html use This Format
+
+#     { % if messages %}
+#     < div
+#
+#     class ="messages" >
+#
+#     { %
+#     for message in messages %}
+#     < div
+#
+#     class ="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" >
+#
+#     < div
+#
+#     class ="d-flex align-items-center" >
+#
+#     { % if message.tags == 'success' %}
+#     < i
+#
+#     class ="bi bi-check-circle-fill me-2" > < / i >
+#
+#
+# { % elif message.tags == 'error' or message.tags == 'danger' %}
+# < i
+#
+#
+# class ="bi bi-exclamation-triangle-fill me-2" > < / i >
+#
+#
+# { % elif message.tags == 'warning' %}
+# < i
+#
+#
+# class ="bi bi-exclamation-circle-fill me-2" > < / i >
+#
+#
+# { % elif message.tags == 'info' %}
+# < i
+#
+#
+# class ="bi bi-info-circle-fill me-2" > < / i >
+#
+#
+# { % endif %}
+# < span > {{message}} < / span >
+# < / div >
+# < button
+# type = "button"
+#
+#
+# class ="btn-close" data-bs-dismiss="alert" > < / button >
+#
+# < / div >
+# { % endfor %}
+# < / div >
+# { % endif %}
