@@ -39,6 +39,13 @@ INSTALLED_APPS = [
 
     #apps
     'accounts.apps.AccountsConfig',
+    'shop.apps.ShopConfig',
+    'cart.apps.CartConfig',
+    'dashboard.apps.DashboardConfig',
+    'review.apps.ReviewConfig',
+    'order.apps.OrderConfig',
+    'website.apps.WebsiteConfig',
+    'payment.apps.PaymentConfig',
 
 ]
 
