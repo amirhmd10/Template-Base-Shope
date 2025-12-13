@@ -26,7 +26,7 @@ class OrderCheckOutView(LoginRequiredMixin, HasCustomerAccessPermission, FormVie
     template_name = "order/checkout.html"
     form_class = CheckOutForm
     success_url = reverse_lazy('order:completed')
-
+#این قسمت به عنوان یک دیکشنری اضافه به اطلاعات فرم ارسال میشود تا در آن جا بتوان به یوزر دسترسی داشت 
     def get_form_kwargs(self):
         kwargs = super(OrderCheckOutView, self).get_form_kwargs()
         kwargs['request'] = self.request
